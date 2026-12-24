@@ -1,0 +1,63 @@
+
+export const products = [
+  {
+    id: 1,
+    name: "Amber Nocturne",
+    price: 145,
+    category: "Unisex",
+    family: "Woody",
+    notes: ["Amber", "Sandalwood", "Vanilla"],
+    image: "/images/perfume-1.webp",
+    size: "100 ml",
+    concentration: "Eau de Parfum",
+    mood: "Warm & Sophisticated",
+    occasions: ["Evening", "Special occasions"],
+    description:
+      "A captivating blend of warm amber, creamy sandalwood and soft vanilla. An intimate and sophisticated fragrance that lingers beyond the night.",
+  },
+  {
+    id: 2,
+    name: "Velvet Bloom",
+    price: 180,
+    category: "Women's",
+    family: "Floral",
+    notes: ["Rose", "Jasmine", "White Musk"],
+    image: "/images/perfume-2.webp",
+    size: "100 ml",
+    concentration: "Eau de Parfum",
+    mood: "Soft & Romantic",
+    occasions: ["Everyday", "Special occasions"],
+    description:
+      "An elegant bouquet of delicate rose and luminous jasmine, softened by white musk. A timeless expression of grace and femininity.",
+  },
+  {
+    id: 3,
+    name: "Wild Reverie",
+    price: 125,
+    category: "Men's",
+    family: "Fresh",
+    notes: ["Bergamot", "Vetiver", "Cedarwood"],
+    image: "/images/perfume-3.webp",
+    size: "100 ml",
+    concentration: "Eau de Parfum",
+    mood: "Fresh & Energetic",
+    occasions: ["Everyday"],
+    description:
+      "Bright bergamot meets earthy vetiver and refined cedarwood. A fresh and confident fragrance inspired by the freedom of the natural world.",
+  },
+  {
+    id: 4,
+    name: "Rouge Obscura",
+    price: 165,
+    category: "Unisex",
+    family: "Amber",
+    notes: ["Saffron", "Oud", "Black Cherry"],
+    image: "/images/perfume-4.webp",
+    size: "100 ml",
+    concentration: "Eau de Parfum",
+    mood: "Bold & Mysterious",
+    occasions: ["Evening", "Special occasions"],
+    description:
+      "A mysterious composition of rich oud, exotic saffron and dark black cherry. Bold, sensual and unmistakably unforgettable.",
+  },
+];

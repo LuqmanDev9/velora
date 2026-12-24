@@ -1,0 +1,65 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  name String
+  slug String @unique
+  brand String
+  description String
+  price Decimal
+  category String
+  image String
+  stock Int @default(0)
+
+  family String?
+  notes String[]
+  size String?
+  concentration String?
+  mood String?
+  occasions String[]
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt @default(now())
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  password    String
+  role        String   @default("customer")
+  createdAt   DateTime @default(now()) @onCreate(now())
+}
+
+model CartItem {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  productId   Int
+  quantity    Int      @default(1)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  total       Decimal
+  status      String   @default("pending")
+  address     String
+  phone       String
+  createdAt   DateTime @default(now()) @onCreate(now())
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  productId   Int
+  name        String
+  quantity    Int
+  price       Decimal
+}
