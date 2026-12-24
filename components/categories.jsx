@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SlidersHorizontal } from "lucide-react";
@@ -20,11 +19,12 @@ export default function Categories({
   return (
     <section
       id="collection"
-      className="mx-4 mt-10 border-b border-neutral-200 scroll-mt-24"
+      className="mx-4 mt-10 scroll-mt-24 border-b border-[#d8ccbd] md:mx-12"
     >
-      <div className="flex items-center justify-between gap-5">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 pb-4 md:gap-x-12">
 
-        <div className="flex min-w-0 items-center gap-6 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-10">
+        {/* Categories */}
+        <div className="flex min-w-0 max-w-full items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-10">
 
           {categories.map((category, index) => (
             <FadeIn
@@ -36,10 +36,11 @@ export default function Categories({
               <button
                 type="button"
                 onClick={() => setActive(category)}
-                className={`cursor-pointer whitespace-nowrap pb-4 text-sm transition-colors border-b-2 ${
+                aria-pressed={active === category}
+                className={`cursor-pointer whitespace-nowrap border-b-2 py-3 text-sm transition-all duration-300 md:text-base ${
                   active === category
-                    ? "border-black text-black"
-                    : "border-transparent text-neutral-500 hover:text-black"
+                    ? "border-[#352a22] text-[#352a22]"
+                    : "border-transparent text-[#8a7867] hover:text-[#352a22]"
                 }`}
               >
                 {category}
@@ -49,25 +50,33 @@ export default function Categories({
 
         </div>
 
-        <FadeIn delay={0.4} y={15} className="shrink-0">
+        {/* Filter button */}
+        <FadeIn
+          delay={0.4}
+          y={15}
+          className="shrink-0"
+        >
           <button
             type="button"
             onClick={onOpenFilters}
-            aria-label="Open product filters"
-            className="flex cursor-pointer items-center gap-2 pb-4 text-sm hover:opacity-50 transition-opacity"
+            aria-label="Open product filters and sorting"
+            className="group flex min-h-12 cursor-pointer items-center justify-center gap-3 border border-[#8a7867] bg-[#f8f5ef] px-6 py-3 text-sm font-medium text-[#352a22] transition-all duration-300 hover:border-[#352a22] hover:bg-[#352a22] hover:text-white"
           >
-            <SlidersHorizontal size={17} strokeWidth={1.5} />
+            <SlidersHorizontal
+              size={19}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:rotate-6"
+            />
 
-            <span className="hidden sm:block">
-              Filters
+            <span className="whitespace-nowrap">
+              Filter & Sort
             </span>
 
             {filterCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-neutral-900 px-1 text-[10px] text-white">
+              <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#352a22] px-1.5 text-xs text-white transition-colors group-hover:bg-[#f8f5ef] group-hover:text-[#352a22]">
                 {filterCount}
               </span>
             )}
-
           </button>
         </FadeIn>
 
